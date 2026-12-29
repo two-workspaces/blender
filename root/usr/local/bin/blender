@@ -1,0 +1,5 @@
+#!/bin/sh
+# Railway has no GPU, so Mesa draws in software. With Mesa 26.2 its Vulkan driver, Blender's
+# default, fills the 3D viewport with stray blocks and loses the grid; OpenGL draws it right.
+# A --gpu-backend given on the command line comes later and wins.
+exec /blender/blender --gpu-backend opengl "$@"
